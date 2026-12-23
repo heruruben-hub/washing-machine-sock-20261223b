@@ -15,6 +15,9 @@ def main() -> None:
         raise ValueError(f"entry is {len(ENTRY)} chars, cap is {MAX_CHARS}")
     if "\n" in ENTRY or not ENTRY.strip():
         raise ValueError("entry must be one non-empty line")
+    # Edge whitespace would waste chars and look sloppy in the listing.
+    if ENTRY != ENTRY.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
     out_dir = Path(
         os.environ.get("MAKEFUN_OUTPUT_DIR")
         or os.environ.get("OUTPUT_DIR")
